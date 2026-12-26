@@ -248,7 +248,6 @@ h2 {
   border: 5px solid rgba(255, 255, 255, 0.92);
   border-radius: 50%;
   box-shadow: 0 18px 55px rgba(0, 0, 0, 0.32);
-  transition: transform 0.1s linear;
 }
 #spin {
   position: absolute;
@@ -256,9 +255,11 @@ h2 {
   left: 50%;
   display: grid;
   width: clamp(76px, 18%, 106px);
+  min-width: 0;
   aspect-ratio: 1;
   place-items: center;
   padding: 10px;
+  overflow: hidden;
   border: 5px solid #fff;
   border-radius: 50%;
   background: var(--spin-color, #fff);
@@ -266,7 +267,9 @@ h2 {
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
   font-size: clamp(0.7rem, 2.5vw, 1rem);
   font-weight: 800;
+  line-height: 1.05;
   text-align: center;
+  overflow-wrap: anywhere;
   transform: translate(-50%, -50%);
   cursor: pointer;
 }
