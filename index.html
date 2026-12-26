@@ -1,17 +1,101 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Wheel of Fortune with Categories</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <div id="wheel-container">
-    <canvas id="wheel" width="600" height="600"></canvas>
-    <div id="spin">SPIN</div>
-  </div>
-  <div id="questions-container"></div>
-  <script src="script.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101525" />
+    <title>Wheel of Fortune — Team Quiz</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <p class="eyebrow">QUIZ NIGHT</p>
+        <h1>Wheel of Fortune</h1>
+      </header>
+
+      <section id="setup-screen" class="panel setup-panel">
+        <div class="section-heading">
+          <p class="eyebrow">BEFORE YOU PLAY</p>
+          <h2>Create your teams</h2>
+          <p>Add at least two teams. Their names are saved in this browser.</p>
+        </div>
+        <div id="team-list" class="team-list" aria-label="Teams"></div>
+        <div class="setup-actions">
+          <button id="add-team" class="button button-secondary" type="button">
+            ＋ Add team
+          </button>
+          <button
+            id="start-game"
+            class="button button-primary"
+            type="button"
+            disabled
+          >
+            Start game
+          </button>
+        </div>
+        <p id="load-error" class="error-message" role="alert" hidden></p>
+      </section>
+
+      <section id="game-screen" hidden>
+        <div class="game-toolbar">
+          <div class="turn-card" aria-live="polite">
+            <span class="eyebrow">UP NEXT</span>
+            <strong id="current-team"></strong>
+          </div>
+          <button id="edit-teams" class="button button-secondary" type="button">
+            New game / edit teams
+          </button>
+        </div>
+
+        <section
+          class="panel scoreboard-panel"
+          aria-labelledby="scoreboard-title"
+        >
+          <div class="section-heading compact-heading">
+            <div>
+              <p class="eyebrow">LIVE SCORES</p>
+              <h2 id="scoreboard-title">Scoreboard</h2>
+            </div>
+            <span class="score-hint">Host controls points</span>
+          </div>
+          <div id="scoreboard" class="scoreboard"></div>
+        </section>
+
+        <div id="wheel-container">
+          <canvas
+            id="wheel"
+            width="600"
+            height="600"
+            aria-label="Category wheel"
+          ></canvas>
+          <button id="spin" type="button" aria-label="Spin the wheel">
+            SPIN
+          </button>
+        </div>
+        <section
+          id="questions-container"
+          class="panel questions-panel"
+          aria-live="polite"
+          hidden
+        ></section>
+      </section>
+    </main>
+    <template id="team-row-template">
+      <div class="team-row">
+        <label class="visually-hidden">Team name</label>
+        <input
+          class="team-name-input"
+          type="text"
+          maxlength="30"
+          placeholder="Team name"
+          autocomplete="off"
+        />
+        <button class="remove-team" type="button" aria-label="Remove team">
+          ×
+        </button>
+      </div>
+    </template>
+    <script src="script.js"></script>
+  </body>
 </html>

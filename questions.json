@@ -1,89 +1,376 @@
 [
-    {
-        "label": "Literatura i Książki",
-        "color": "#a52a2a",
-        "questions": [
-            "Jak nazywa się autor książki Mały Książę?",
-            "W której książce pojawia się postać doktora Johna Watsona?",
-            "Jakie zwierzę jest bohaterem książki Bambi?"
-        ]
-    },
-    {
-        "label": "Filmy i Seriale",
-        "color": "#ffa500",
-        "questions": [
-            "Jak nazywa się kultowy serial komediowy o grupie przyjaciół mieszkających w Nowym Jorku?",
-            "W którym filmie Marvela po raz pierwszy pojawiła się postać Czarnej Wdowy (Natasha Romanoff)?",
-            "Jak nazywa się aktorka która zagrała Rose w Titanicu?"
-        ]
-    },
-    {
-        "label": "Znane Cytaty",
-        "color": "#ff1493",
-        "questions": [
-            "Czyj to cytat: Do końca tak nie było. Córka zeżarła kostkę od kibla i trzeba było do szpitala jechać",
-            "Z jakiego filmu pochodzi cytat: Życie jest jak pudełko czekoladek, nigdy nie wiesz, co dostaniesz?"
-        ]
-    },
-    {
-        "label": "Gry Komputerowe i Planszowe",
-        "color": "#32cd32",
-        "questions": [
-            "Z jakiej gry jest ta muzyka?",
-            "W jakiej grze komputerowej gracz wciela się w hydraulika ratującego księżniczkę?",
-            "Jak nazywa się główna bohaterka gry, która jest znana z noszenia krótkich szortów i białego topu?"
-        ]
-    },
-    {
-        "label": "Hity Muzyczne Lat 80., 90., 2000.",
-        "color": "#ff4500",
-        "questions": [
-            "Kto wykonał przebój: I Will Always Love You",
-            "Jaka polska piosenka zaczyna się od tekstu: -Kaśka! Kaśka! -Przestań się drzeć, ja tu serial oglądam! -Może pani poprosić Kaśkę?",
-            "Jak brzmi tytuł piosenki, którą Edyta Górniak zaśpiewała na Konkursie Piosenki Eurowizji w 1994 roku?"
-        ]
-    },
-    {
-        "label": "Kultura Internetu i Memów",
-        "color": "#9370db",
-        "questions": [
-            "Który film z 2004 roku stał się inspiracją do stworzenia mema: This is Sparta?",
-            "Jak brzmi słynny zwrot z mema, który stał się popularny dzięki serialowi The Office i jest używany, by nadać podtekst seksualny do niemal każdej wypowiedzi?"
-        ]
-    },
-    {
-        "label": "Zwierzęta i Przyroda",
-        "color": "#008080",
-        "questions": [
-            "Jakie zwierzęta potrafią latać, ale nie są ptakami, a ich skrzydła to tak naprawdę zmodyfikowane przednie nogi?",
-            "Jakie drzewo jest symbolem Japonii, znane z różowych kwiatów wiosną?",
-            "Więcej niż jedno zwierzę to..."
-        ]
-    },
-    {
-        "label": "Anatomia Człowieka",
-        "color": "#b22222",
-        "questions": [
-            "Jak nazywa się narząd odpowiedzialny za produkcję insuliny?",
-            "Jak nazywa się część ciała, która łączy kości w stawach?"
-        ]
-    },
-    {
-        "label": "Reklamy i Slogany",
-        "color": "#ff6347",
-        "questions": [
-            "Po jaki lek idziemy do Goździkowej?",
-            "Jaki slogan ma firma Red Bull?",
-            "W jakiej reklamie zobaczymy maślanego ludzika?"
-        ]
-    },
-    {
-        "label": "Kuchnia Polska",
-        "color": "#8b4513",
-        "questions": [
-            "Jakie mięso jest tradycyjnie wykorzystywane w Bigosie?",
-            "Którą rybę Polacy najczęściej spożywają na surowo?",
-            "Jaki składnik jest głównym składnikiem zalewajki, którego nie znajdziemy w barszczu białym i żurku?"
-        ]
-    }
+  {
+    "label": "Świat z przymrużeniem oka",
+    "color": "#1e6091",
+    "questions": [
+      {
+        "question": "W jakim kraju znajduje się najwięcej piramid na świecie?",
+        "answer": "W Sudanie."
+      },
+      {
+        "question": "Z jakim krajem Francja ma najdłuższą granicę lądową?",
+        "answer": "Z Brazylią (przez Gujanę Francuską)."
+      },
+      {
+        "question": "Jak nazywa się stolica Kanady?",
+        "options": ["Ottawa", "Vancouver", "Calgary", "Quebec"],
+        "correctOption": 0,
+        "answer": "Ottawa."
+      },
+      {
+        "question": "Na jakim kontynencie nie występują w naturze dzikie pingwiny?",
+        "answer": "Na Arktyce."
+      },
+      {
+        "question": "Które państwo na świecie ma flagę, która nie jest prostokątem?",
+        "answer": "Nepal (dwa trójkąty)."
+      },
+      {
+        "question": "Jakie miasto leży jednocześnie na dwóch kontynentach?",
+        "answer": "Stambuł."
+      },
+      {
+        "question": "Które państwo ma największą liczbę wysp na świecie?",
+        "options": ["Szwecja", "Indonezja", "Grecja", "Japonia"],
+        "correctOption": 0,
+        "answer": "Szwecja (ponad 260 tysięcy małych wysepek)."
+      }
+    ]
+  },
+  {
+    "label": "Zwierzęta, które mają lepiej od nas",
+    "color": "#2a9d8f",
+    "questions": [
+      {
+        "question": "Ile serc ma ośmiornica?",
+        "answer": "Trzy."
+      },
+      {
+        "question": "Które zwierzę śpi nawet 20 godzin na dobę?",
+        "options": ["Leniwiec", "Koala", "Panda wielka", "Kot domowy"],
+        "correctOption": 1,
+        "answer": "Koala."
+      },
+      {
+        "question": "Jak nazywa się jedyny ssak, który potrafi aktywnie latać?",
+        "answer": "Nietoperz."
+      },
+      {
+        "question": "Które zwierzę morskie często trzyma się za łapki podczas snu na wodzie?",
+        "answer": "Wydra morska."
+      },
+      {
+        "question": "Jak nazywa się największe zwierzę, jakie kiedykolwiek żyło na Ziemi?",
+        "answer": "Płetwal błękitny. ( akceptuje twoja stara )"
+      },
+      {
+        "question": "Ile żołądków ma krowa?",
+        "options": ["Jeden", "Dwa", "Trzy", "Cztery"],
+        "correctOption": 3,
+        "answer": "Cztery (żwacz, czepiec, księgi i trawieniec)."
+      },
+      {
+        "question": "Jaki kolor ma język żyrafy?",
+        "answer": "Ciemnofioletowy lub niebieskawoczarny."
+      }
+    ]
+  },
+  {
+    "label": "Kino dla tych, co zasypiają po 22:00",
+    "color": "#9b2226",
+    "questions": [
+      {
+        "question": "Bogaty starszy pan buduje najbardziej niebezpieczny park rozrywki na świecie, powtarzając w kółko, że 'nie szczędził grosza', po czym zatrudnia tylko jednego informatyka. O jaki film chodzi?",
+        "answer": "„Park Jurajski”."
+      },
+      {
+        "question": "Aktor, który zamienił salę sądową w najczęściej oglądany serial roku, uzbrojony jedynie w żelki, notes i słynny mega pint. O jakiego aktora chodzi?",
+        "answer": "Johnny Depp."
+      },
+      {
+        "question": "Animacja w której pewien zamozny niskorosły czlowiek wysyla swego wieznia na poszukiwanie kobiety, temu udaje sie ja znalezc natomiast oszukuje swojego pracodawce i postanawia sam wziac z nia slub. O jaki film chodzi?",
+        "answer": "„Shrek”."
+      },
+      {
+        "question": "No a ty za to małego masz fiuta , maaaałeeeegoo - jest to przeróbka pewnego znanego filmu, jakiego ?",
+        "answer": "Harry Potter i Kamień Filozoficzny."
+      },
+      {
+        "question": "Bogata dziewczyna bierze darmową lekcję pływania od bezdomnego chłopaka, po czym wrzuca do oceanu naszyjnik wart miliony dolarów, zamiast opłacić z niego terapię.",
+        "answer": "„Titanic”."
+      },
+      {
+        "question": "Który aktor wcielał się w Tony’ego Starka / Iron Mana w filmowym uniwersum Marvela?",
+        "answer": "Robert Downey Jr."
+      },
+      {
+        "question": "Opowieść o dwóch facetach, którzy poszli na drzemkę, żeby zrobić karierę naukową, a obudzili się w świecie, gdzie nie ma piwa, meczów, a za posiadanie wąsów grozi przymusowa „naturalizacja”. Na szczęście szybko okazuje się, że na górze są jabłka, bociany, a na wschodzie – jakaś cywilizacja. O jaki film chodzi?",
+        "answer": "„Seksmisja”."
+      },
+      {
+        "question": "Dwóch filozofów w czarnych garniturach kłóci się o francuskie nazwy fast foodów, bokser zapomina spakować pamiątkę rodzinną z bardzo nietypowego schowka, a szef mafii przeżywa najgorszy dzień w swoim życiu. O jaki film chodzi?",
+        "answer": "Pulp Fiction."
+      },
+      {
+        "question": "Toksyczny błyskotliwy przedmiot psuje relacje w grupie znajomych, więc ekipa robi wielomiesięczny spacer w stronę góry, ignorując istnienie lotnictwa. O jaki film chodzi?",
+        "answer": "„Władca Pierścieni”."
+      }
+    ]
+  },
+  {
+    "label": "Muzyka — to, co nucisz pod prysznicem",
+    "color": "#6a4c93",
+    "questions": [
+      {
+        "question": "Który zespół wylansował przebój „Przez Twe Oczy Zielone”?",
+        "answer": "Akcent."
+      },
+      {
+        "question": "Z jakiego kraju pochodzi zespół ABBA?",
+        "answer": "Ze Szwecji."
+      },
+      {
+        "question": "Który wokalista spopularyzował moonwalk i nosił jedną białą rękawiczkę?",
+        "answer": "Michael Jackson."
+      },
+      {
+        "question": "Jaki zespół wykonał „Bohemian Rhapsody”?",
+        "answer": "Queen."
+      },
+      {
+        "question": "Kto wykonał piosenkę „Mój jest ten kawałek podłogi”?",
+        "answer": "Mr. Zoob."
+      },
+      {
+        "question": "Która wokalistka reprezentowała Polskę na Eurowizji w 1994 roku z utworem „To nie ja!”?",
+        "answer": "Edyta Górniak."
+      },
+      {
+        "question": "Jaki instrument klawiszowy kojarzy się najczęściej z twórczością Fryderyka Chopina?",
+        "answer": "Fortepian."
+      },
+      {
+        "question": "Z jakiego miasta pochodzi zespół The Beatles?",
+        "options": ["Londyn", "Liverpool", "Manchester", "Dublin"],
+        "correctOption": 1,
+        "answer": "Liverpool."
+      },
+      {
+        "question": "Kto wykonał światowy hit „Gangnam Style”?",
+        "answer": "Psy."
+      },
+      {
+        "question": "Kto wykonał utwór „Jolka, Jolka pamiętasz”?",
+        "answer": "Budka Suflera."
+      }
+    ]
+  },
+  {
+    "label": "Historia bez nudnych dat",
+    "color": "#8b4513",
+    "questions": [
+      {
+        "question": "Która polska władczyni została koronowana na króla Polski?",
+        "answer": "Jadwiga Andegaweńska."
+      },
+      {
+        "question": "Jak nazywał się statek, który zatonął w 1912 roku po zderzeniu z górą lodową?",
+        "answer": "Titanic."
+      },
+      {
+        "question": "W którym kraju wybudowano Wielki Mur?",
+        "answer": "W Chinach."
+      },
+      {
+        "question": "Który francuski wódz i cesarz przegrał ostatecznie pod Waterloo?",
+        "answer": "Napoleon Bonaparte."
+      },
+      {
+        "question": "Jak nazywał się pierwszy człowiek, który postawił stopę na Księżycu?",
+        "answer": "Neil Armstrong."
+      },
+      {
+        "question": "Jakiej narodowości był Mikołaj Kopernik?",
+        "answer": "Polskiej."
+      },
+      {
+        "question": "Który władca dowodził wojskami polsko-litewskimi w bitwie pod Grunwaldem?",
+        "answer": "Władysław Jagiełło."
+      },
+      {
+        "question": "Co zostało wynalezione wcześniej?",
+        "options": [
+          "Zapalniczka",
+          "Zapałki",
+          "W tym samym roku",
+          "Nikt nie wie"
+        ],
+        "correctOption": 0,
+        "answer": "Zapalniczka (1823 r., a zapałki cierne 1826 r.)."
+      },
+      {
+        "question": "Która uczona zdobyła dwie Nagrody Nobla w dwóch różnych dziedzinach?",
+        "answer": "Maria Skłodowska-Curie."
+      },
+      {
+        "question": "W którym mieście znajduje się Koloseum?",
+        "answer": "W Rzymie."
+      }
+    ]
+  },
+  {
+    "label": "Sport — dla kibiców sprzed telewizora",
+    "color": "#386641",
+    "questions": [
+      {
+        "question": "Ile zawodników jednej drużyny przebywa jednocześnie na boisku podczas meczu piłki nożnej?",
+        "answer": "11."
+      },
+      {
+        "question": "Który polski piłkarz grał w Borussii Dortmund, Bayernie Monachium i FC Barcelonie?",
+        "answer": "Robert Lewandowski."
+      },
+      {
+        "question": "Która polska tenisistka była liderką rankingu WTA i wielokrotnie wygrywała French Open?",
+        "answer": "Iga Świątek."
+      },
+      {
+        "question": "W jakim sporcie używa się ciężkich kul do zbijania dziesięciu kręgli?",
+        "answer": "W kręglach (bowling)."
+      },
+      {
+        "question": "Kto jest rekordzistą świata w biegu na 100 metrów?",
+        "answer": "Usain Bolt."
+      },
+      {
+        "question": "Który polski skoczek narciarski czterokrotnie zdobywał złoto mistrzostw świata?",
+        "answer": "Adam Małysz."
+      },
+      {
+        "question": "Ile kół ma symbol Igrzysk Olimpijskich?",
+        "options": ["4", "5", "6", "7"],
+        "correctOption": 1,
+        "answer": "5."
+      },
+      {
+        "question": "W jakim sporcie zawodnicy walczą na ringu w rękawicach?",
+        "answer": "W boksie."
+      },
+      {
+        "question": "Która reprezentacja najczęściej wygrywała Mistrzostwa Świata w piłce nożnej?",
+        "answer": "Brazylia."
+      },
+      {
+        "question": "Ile minut trwa podstawowy czas gry w meczu piłki nożnej?",
+        "answer": "90 minut."
+      }
+    ]
+  },
+  {
+    "label": "Człowiek i jego dziwactwa",
+    "color": "#e07a5f",
+    "questions": [
+      {
+        "question": "Ile zębów ma standardowo dorosły człowiek wraz z ósemkami?",
+        "answer": "32."
+      },
+      {
+        "question": "Który narząd wewnętrzny człowieka ma największą zdolność do regeneracji?",
+        "answer": "Wątroba."
+      },
+      {
+        "question": "Jaki jest największy organ ludzkiego ciała?",
+        "answer": "Skóra."
+      },
+      {
+        "question": "Który palec u dłoni jest najsilniejszy?",
+        "answer": "Kciuk."
+      },
+      {
+        "question": "Ile krwi ma mniej więcej dorosły człowiek?",
+        "options": [
+          "Ok. 2 litry",
+          "Ok. 5 litrów",
+          "Ok. 10 litrów",
+          "Ok. 15 litrów"
+        ],
+        "correctOption": 1,
+        "answer": "Około 5 litrów."
+      },
+      {
+        "question": "Jak nazywa się mimowolny odruch często wywoływany widokiem innej osoby?",
+        "answer": "Ziewanie."
+      },
+      {
+        "question": "Jaka substancja stanowi około 60% masy ciała dorosłego człowieka?",
+        "answer": "Woda."
+      },
+      {
+        "question": "Które dwie części ciała człowieka rosną przez całe życie w wyniku działania chrząstki i grawitacji?",
+        "answer": "Uszy i nos."
+      }
+    ]
+  },
+  {
+    "label": "Internet, telefony i lenistwo",
+    "color": "#3a0ca3",
+    "questions": [
+      {
+        "question": "Jak nazywa się słynny kot z memów o wiecznie niezadowolonym wyrazie pyszczka?",
+        "answer": "Grumpy Cat."
+      },
+      {
+        "question": "Która platforma społecznościowa spopularyzowała pionowe krótkie wideo?",
+        "answer": "Musically."
+      },
+      {
+        "question": "Jak nazywa się najsłynniejszy pies z memów rasy shiba inu?",
+        "answer": "Doge."
+      },
+      {
+        "question": "Jak nazywa się największa darmowa encyklopedia internetowa?",
+        "answer": "Wikipedia."
+      },
+      {
+        "question": "Jak nazywa się największy polski serwis aukcyjny i e-commerce?",
+        "answer": "Allegro."
+      }
+    ]
+  },
+  {
+    "label": "Na chłopski rozum",
+    "color": "#168b83",
+    "questions": [
+      {
+        "question": "Pociąg elektryczny jedzie na zachód, a wiatr wieje ze wschodu. W którą stronę leci dym?",
+        "answer": "Pociąg elektryczny nie produkuje dymu."
+      },
+      {
+        "question": "Co ma miasta bez ludzi, góry bez kamieni i wodę bez ryb?",
+        "answer": "Mapa."
+      },
+      {
+        "question": "Ile zwierząt znajdowało się na arce Mojżesza?",
+        "answer": "Zero — arkę zbudował Noe."
+      },
+      {
+        "question": "Masz jedną zapałkę i wchodzisz do ciemnego pokoju ze świecą, lampą naftową i kominkiem. Co zapalasz najpierw?",
+        "answer": "Zapałkę."
+      },
+      {
+        "question": "Co robi się mokre, kiedy suszy?",
+        "options": ["Suszarka", "Ręcznik", "Gąbka", "Żelazko"],
+        "correctOption": 1,
+        "answer": "Ręcznik."
+      },
+      {
+        "question": "Co należy do ciebie, ale inni używają tego częściej niż ty?",
+        "answer": "Twoje imię."
+      },
+      {
+        "question": "Jeśli mama Marysi ma pięć córek o imionach Ania, Kasia, Basia, Zosia, to jak ma na imię piąta?",
+        "answer": "Marysia."
+      }
+    ]
+  }
 ]

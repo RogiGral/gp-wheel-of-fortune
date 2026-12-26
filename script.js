@@ -1,208 +1,381 @@
-let categories = [];
-
-// Utility functions and constants
-let tot = 0; 
-let arc = 0;
-const rand = (m, M) => Math.random() * (M - m) + m;
-const spinEl = document.querySelector('#spin');
-const ctx = document.querySelector('#wheel').getContext('2d');
-const dia = ctx.canvas.width;
-const rad = dia / 2;
+const TEAM_STORAGE_KEY = "gp-wheel-of-fortune-teams";
+const DEFAULT_TEAMS = ["Team 1", "Team 2"];
 const TAU = 2 * Math.PI;
+const friction = 0.991;
+const rand = (min, max) => Math.random() * (max - min) + min;
 
+const setupScreen = document.querySelector("#setup-screen");
+const gameScreen = document.querySelector("#game-screen");
+const teamList = document.querySelector("#team-list");
+const teamRowTemplate = document.querySelector("#team-row-template");
+const startButton = document.querySelector("#start-game");
+const addTeamButton = document.querySelector("#add-team");
+const editTeamsButton = document.querySelector("#edit-teams");
+const currentTeamEl = document.querySelector("#current-team");
+const scoreboard = document.querySelector("#scoreboard");
+const wheelContainer = document.querySelector("#wheel-container");
+const questionsContainer = document.querySelector("#questions-container");
+const spinEl = document.querySelector("#spin");
+const ctx = document.querySelector("#wheel").getContext("2d");
+const rad = ctx.canvas.width / 2;
 
-// Variables for spinning mechanics
-let angVel = 0; // Angular velocity
-let ang = 0; // Current angle in radians
-const friction = 0.991; // Deceleration
+let categories = [];
+let teams = [];
+let currentTeamIndex = 0;
+let angVel = 0;
+let ang = 0;
+let arc = 0;
+let gameStarted = false;
 
-// DOM element for questions
-const wheelContainer = document.getElementById("wheel-container");
-const questionsContainer = document.getElementById("questions-container");
-
-// Get the current category index based on angle
-const getIndex = () => Math.floor(tot - (ang / TAU) * tot) % tot;
-
-// Draw each category on the wheel
-function drawCategory(category, i) {
-    const angStart = arc * i;
-    ctx.beginPath();
-    ctx.fillStyle = category.color;
-    ctx.moveTo(rad, rad);
-    ctx.arc(rad, rad, rad, angStart, angStart + arc);
-    ctx.lineTo(rad, rad);
-    ctx.fill();
-
-    // Draw text
-    ctx.save();
-    ctx.translate(rad, rad);
-    ctx.rotate(angStart + arc / 2);
-    ctx.textAlign = 'right';
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 18px sans-serif';
-    ctx.fillText(category.label, rad - 10, 10);
-    ctx.restore();
+function readSavedTeams() {
+  try {
+    const savedTeams = JSON.parse(localStorage.getItem(TEAM_STORAGE_KEY));
+    return Array.isArray(savedTeams) && savedTeams.length
+      ? savedTeams
+          .filter((name) => typeof name === "string")
+          .map((name) => name.trim())
+          .filter(Boolean)
+      : DEFAULT_TEAMS;
+  } catch (error) {
+    return DEFAULT_TEAMS;
+  }
 }
 
+function saveTeamNames(names) {
+  try {
+    localStorage.setItem(TEAM_STORAGE_KEY, JSON.stringify(names));
+  } catch (error) {
+    console.warn("Team names could not be saved in this browser.", error);
+  }
+}
 
-// Rotate canvas and update the displayed category
+function addTeamRow(name = "") {
+  const row = teamRowTemplate.content.firstElementChild.cloneNode(true);
+  const input = row.querySelector(".team-name-input");
+  const removeButton = row.querySelector(".remove-team");
+  input.value = name;
+  input.addEventListener("input", updateSetupState);
+  removeButton.addEventListener("click", () => {
+    row.remove();
+    updateSetupState();
+  });
+  teamList.appendChild(row);
+  updateSetupState();
+  if (!name) input.focus();
+}
+
+function updateSetupState() {
+  const rows = [...teamList.querySelectorAll(".team-row")];
+  rows.forEach((row) => {
+    row.querySelector(".remove-team").disabled = rows.length <= 2;
+  });
+  const names = rows.map((row) => row.querySelector("input").value.trim());
+  saveTeamNames(names.filter(Boolean));
+  startButton.disabled =
+    categories.length === 0 || names.length < 2 || names.some((name) => !name);
+}
+
+function getIndex() {
+  if (!categories.length) return 0;
+  return (
+    Math.floor(categories.length - (ang / TAU) * categories.length) %
+    categories.length
+  );
+}
+
+function drawCategory(category, index) {
+  const angleStart = arc * index;
+  ctx.beginPath();
+  ctx.fillStyle = category.color;
+  ctx.moveTo(rad, rad);
+  ctx.arc(rad, rad, rad, angleStart, angleStart + arc);
+  ctx.lineTo(rad, rad);
+  ctx.fill();
+
+  ctx.save();
+  ctx.translate(rad, rad);
+  ctx.rotate(angleStart + arc / 2);
+  ctx.textAlign = "right";
+  ctx.fillStyle = "#fff";
+  ctx.font = "bold 18px sans-serif";
+  ctx.fillText(category.label, rad - 16, 6, rad * 0.72);
+  ctx.restore();
+}
+
 function rotate() {
-    const category = categories[getIndex()];
-    ctx.canvas.style.transform = `rotate(${ang - Math.PI / 2}rad)`;
-    spinEl.textContent = !angVel ? 'Zakręć' : category.label;
-    spinEl.style.background = category.color;
+  if (!categories.length) return;
+  const category = categories[getIndex()];
+  ctx.canvas.style.transform = `rotate(${ang - Math.PI / 2}rad)`;
+  spinEl.textContent = angVel ? category.label : "SPIN";
+  spinEl.style.setProperty("--spin-color", category.color);
 }
 
-// Main animation loop for spinning
 function frame() {
-    if (!angVel) return; 
-    angVel *= friction; 
-    if (angVel < 0.002) {
-        angVel = 0; 
-        displayQuestions(); 
-    }
-    ang += angVel; 
-    ang %= TAU; 
-    rotate(); 
+  if (!angVel) return;
+  angVel *= friction;
+  if (angVel < 0.002) {
+    angVel = 0;
+    rotate();
+    displayQuestions();
+    return;
+  }
+  ang = (ang + angVel) % TAU;
+  rotate();
+  requestAnimationFrame(frame);
 }
 
-// Start the animation
-function engine() {
-    frame();
-    requestAnimationFrame(engine);
-}
+function renderScoreboard() {
+  scoreboard.replaceChildren();
+  teams.forEach((team, index) => {
+    const card = document.createElement("article");
+    card.className = `score-card${index === currentTeamIndex ? " is-current" : ""}`;
 
-// Function to load questions from the JSON file
-async function init() {
-    try {
-        const response = await fetch('questions.json'); 
-        if (!response.ok) {
-            throw new Error(`Failed to fetch questions: ${response.status}`);
-        }
+    const info = document.createElement("div");
+    info.className = "score-info";
+    const name = document.createElement("strong");
+    name.textContent = team.name;
+    const points = document.createElement("span");
+    points.className = "score-points";
+    points.textContent = `${team.score} pts`;
+    info.append(name, points);
 
-        const data = await response.json();
-        
-        categories = data.map(category => ({
-            ...category,
-            remainingQuestions: [...category.questions]
-        }));
-
-        tot = categories.length;
-        arc = TAU / categories.length;
-        
-        startApp()
-    } catch (error) {
-        console.error("Failed to load questions:", error);
-    }
-}
-// Function to display questions for the selected category
-function displayQuestions() {
-    const category = categories[getIndex()];
-
-    questionsContainer.innerHTML = `<h3>Pytania z kategorii: ${category.label}</h3>`;
-    // Check if there are any remaining questions
-    if (category.remainingQuestions.length === 0) {
-        // If no questions are left, show a "Back to Wheel" button
-        const backButton = document.createElement("button");
-        backButton.textContent = "Wróć do koła";
-        backButton.className = "back-button";
-        backButton.addEventListener("click", () => {
-            wheelContainer.style.display = "block"; 
-            questionsContainer.style.display = "none"; 
-        });
-        questionsContainer.appendChild(backButton);
-    } else {
-        // Add each question with a reveal button and a placeholder
-        category.remainingQuestions.forEach((question, index) => {
-            const questionContainer = document.createElement("div");
-            questionContainer.className = "question-container";
-
-            // Placeholder text initially displayed
-            const placeholderEl = document.createElement("div");
-            placeholderEl.className = "placeholder";
-            placeholderEl.textContent = `Q${index + 1}: Pokaż pytanie`;
-            
-            // Button to reveal the question
-            const revealButton = document.createElement("button");
-            revealButton.textContent = "-----?-----";
-            revealButton.className = "reveal-button";
-            
-            // Question element, initially hidden
-            const questionEl = document.createElement("div");
-            questionEl.className = "question";
-            questionEl.textContent = question;
-            questionEl.style.display = "none"; 
-
-            // Append elements to the question container
-            questionContainer.appendChild(placeholderEl);
-            questionContainer.appendChild(revealButton);
-            questionContainer.appendChild(questionEl);
-            questionsContainer.appendChild(questionContainer);
-
-            // Event listener for the reveal button to show only the selected question
-            revealButton.addEventListener("click", () => {
-                // Hide all placeholders, buttons, and questions except the current one
-                Array.from(questionsContainer.children).forEach((child) => {
-                    const isCurrent = child === questionContainer;
-                    const placeholder = child.querySelector(".placeholder");
-                    const button = child.querySelector(".reveal-button");
-                    const question = child.querySelector(".question");
-            
-                    if (placeholder) {
-                        placeholder.classList.toggle("disabled", !isCurrent);
-                    }
-                    
-                    if (button) {
-                        button.disabled = !isCurrent; 
-                        button.classList.toggle("disabled", !isCurrent); 
-                    }
-            
-                    if (question) {
-                        question.style.display = isCurrent ? "block" : "none"; 
-                    }
-                });
-            });
-
-            // Event listener for the question to return to the wheel and remove the question from the category's remaining questions
-            questionEl.addEventListener("click", () => {
-                // Remove the clicked question from the category's remaining questions
-                category.remainingQuestions = category.remainingQuestions.filter(q => q !== question);
-
-                questionContainer.remove();
-
-                // If no questions remain after removing, show the "Back to Wheel" button
-                if (category.remainingQuestions.length === 0) {
-                    const backButton = document.createElement("button");
-                    backButton.textContent = "Powrót do koła fortuny";
-                    backButton.className = "back-button";
-                    backButton.addEventListener("click", () => {
-                        wheelContainer.style.display = "block"; 
-                        questionsContainer.style.display = "none";
-                    });
-                    questionsContainer.appendChild(backButton);
-                } else {
-                    wheelContainer.style.display = "block"; 
-                    questionsContainer.style.display = "none";
-                }
-            });
-        });
-    }
-
-    // Hide the wheel and show the questions
-    wheelContainer.style.display = "none";
-    questionsContainer.style.display = "block";
-}
-
-// Initialize the wheel and event listeners
-function startApp() {
-    categories.forEach(drawCategory); // Draw initial wheel
-    rotate(); // Initial position
-    engine(); // Start animation loop
-
-    // Spin the wheel on click
-    spinEl.addEventListener('click', () => {
-        if (!angVel) angVel = rand(0.25, 0.45); // Random initial velocity
+    const controls = document.createElement("div");
+    controls.className = "score-controls";
+    [
+      ["−", -1, `Remove one point from ${team.name}`],
+      ["+", 1, `Add one point to ${team.name}`],
+    ].forEach(([label, amount, description]) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "score-button";
+      button.textContent = label;
+      button.setAttribute("aria-label", description);
+      button.addEventListener("click", () => {
+        team.score += amount;
+        renderScoreboard();
+      });
+      controls.appendChild(button);
     });
+
+    card.append(info, controls);
+    scoreboard.appendChild(card);
+  });
+  const currentTeam = teams[currentTeamIndex];
+  currentTeamEl.textContent = currentTeam ? currentTeam.name : "";
 }
 
-init()
+function returnToWheel() {
+  questionsContainer.hidden = true;
+  wheelContainer.hidden = false;
+  spinEl.disabled = false;
+}
+
+function finishQuestion(category, question, questionCard) {
+  category.remainingQuestions = category.remainingQuestions.filter(
+    (item) => item !== question,
+  );
+  questionCard.remove();
+  currentTeamIndex = (currentTeamIndex + 1) % teams.length;
+  renderScoreboard();
+  returnToWheel();
+}
+
+function displayQuestions() {
+  const category = categories[getIndex()];
+  questionsContainer.replaceChildren();
+  wheelContainer.hidden = true;
+  questionsContainer.hidden = false;
+
+  const heading = document.createElement("div");
+  heading.className = "section-heading question-heading";
+  const eyebrow = document.createElement("p");
+  eyebrow.className = "eyebrow";
+  eyebrow.textContent = `TURN: ${teams[currentTeamIndex].name}`;
+  const title = document.createElement("h2");
+  title.textContent = category.label;
+  heading.append(eyebrow, title);
+  questionsContainer.appendChild(heading);
+
+  const instruction = document.createElement("p");
+  instruction.className = "question-instruction";
+  instruction.textContent =
+    "Reveal a question, then click its text when finished to pass the turn.";
+  questionsContainer.appendChild(instruction);
+
+  if (!category.remainingQuestions.length) {
+    const message = document.createElement("p");
+    message.className = "empty-message";
+    message.textContent =
+      "There are no questions left in this category. Spin again.";
+    questionsContainer.appendChild(message);
+    const backButton = createBackButton();
+    questionsContainer.appendChild(backButton);
+    return;
+  }
+
+  category.remainingQuestions.forEach((question, index) => {
+    const questionData = typeof question === "string" ? { question } : question;
+    const questionCard = document.createElement("article");
+    questionCard.className = "question-card";
+    const placeholder = document.createElement("p");
+    placeholder.className = "placeholder";
+    placeholder.textContent = `Question ${index + 1}`;
+    const revealButton = document.createElement("button");
+    revealButton.type = "button";
+    revealButton.className = "button button-secondary reveal-button";
+    revealButton.textContent = "Reveal question";
+    const questionText = document.createElement("button");
+    questionText.type = "button";
+    questionText.className = "question-text";
+    questionText.textContent = questionData.question;
+    questionText.hidden = true;
+
+    const choices = Array.isArray(questionData.options)
+      ? document.createElement("ol")
+      : null;
+    if (choices) {
+      choices.className = "answer-options";
+      questionData.options.slice(0, 4).forEach((option, optionIndex) => {
+        const choice = document.createElement("li");
+        choice.value = optionIndex + 1;
+        choice.textContent = option;
+        choices.appendChild(choice);
+      });
+      choices.hidden = true;
+    }
+
+    const answerButton = document.createElement("button");
+    answerButton.type = "button";
+    answerButton.className = "button button-answer";
+    answerButton.textContent = "Reveal answer";
+    answerButton.hidden = true;
+    const answerText = document.createElement("p");
+    answerText.className = "answer-text";
+    answerText.textContent = questionData.answer || "No answer added yet.";
+    answerText.hidden = true;
+
+    revealButton.addEventListener("click", () => {
+      questionsContainer.querySelectorAll(".question-card").forEach((card) => {
+        const isSelected = card === questionCard;
+        card.classList.toggle("is-muted", !isSelected);
+        card.querySelector(".reveal-button").disabled = !isSelected;
+        if (!isSelected) {
+          card.querySelector(".question-text").hidden = true;
+          const otherChoices = card.querySelector(".answer-options");
+          if (otherChoices) otherChoices.hidden = true;
+          card.querySelector(".button-answer").hidden = true;
+          card.querySelector(".answer-text").hidden = true;
+        }
+      });
+      questionText.hidden = false;
+      if (choices) choices.hidden = false;
+      answerButton.hidden = !questionData.answer;
+      questionText.focus();
+    });
+
+    answerButton.addEventListener("click", () => {
+      answerText.hidden = false;
+      if (choices && Number.isInteger(questionData.correctOption)) {
+        choices.querySelectorAll("li").forEach((choice, choiceIndex) => {
+          choice.classList.toggle(
+            "is-correct",
+            questionData.correctOption === choiceIndex,
+          );
+        });
+      }
+      answerButton.disabled = true;
+    });
+
+    questionText.addEventListener("click", () =>
+      finishQuestion(category, question, questionCard),
+    );
+    questionCard.append(placeholder, revealButton, questionText);
+    if (choices) questionCard.appendChild(choices);
+    questionCard.append(answerButton, answerText);
+    questionsContainer.appendChild(questionCard);
+  });
+
+  questionsContainer.appendChild(createBackButton());
+}
+
+function createBackButton() {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "button button-secondary back-button";
+  button.textContent = "Back to wheel";
+  button.addEventListener("click", returnToWheel);
+  return button;
+}
+
+function startGame() {
+  const names = [...teamList.querySelectorAll(".team-name-input")].map(
+    (input) => input.value.trim(),
+  );
+  if (names.length < 2 || names.some((name) => !name) || !categories.length)
+    return;
+
+  saveTeamNames(names);
+  teams = names.map((name) => ({ name, score: 0 }));
+  currentTeamIndex = 0;
+  categories = categories.map((category) => ({
+    ...category,
+    remainingQuestions: [...category.questions],
+  }));
+  gameStarted = true;
+  setupScreen.hidden = true;
+  gameScreen.hidden = false;
+  wheelContainer.hidden = false;
+  questionsContainer.hidden = true;
+  ang = 0;
+  angVel = 0;
+  ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+  categories.forEach(drawCategory);
+  renderScoreboard();
+  rotate();
+}
+
+function showSetup() {
+  gameStarted = false;
+  angVel = 0;
+  gameScreen.hidden = true;
+  setupScreen.hidden = false;
+  const savedNames = teams.length
+    ? teams.map((team) => team.name)
+    : readSavedTeams();
+  teamList.replaceChildren();
+  savedNames.forEach((name) => addTeamRow(name));
+  updateSetupState();
+}
+
+async function init() {
+  readSavedTeams().forEach((name) => addTeamRow(name));
+  addTeamButton.addEventListener("click", () => addTeamRow());
+  startButton.addEventListener("click", startGame);
+  editTeamsButton.addEventListener("click", showSetup);
+  spinEl.addEventListener("click", () => {
+    if (!gameStarted || angVel || questionsContainer.hidden === false) return;
+    angVel = rand(0.25, 0.45);
+    requestAnimationFrame(frame);
+  });
+
+  try {
+    const response = await fetch("questions.json");
+    if (!response.ok)
+      throw new Error(`Failed to fetch questions: ${response.status}`);
+    const data = await response.json();
+    if (!Array.isArray(data) || !data.length)
+      throw new Error("No question categories were found.");
+    categories = data;
+    arc = TAU / categories.length;
+    startButton.disabled = false;
+    updateSetupState();
+  } catch (error) {
+    const errorMessage = document.querySelector("#load-error");
+    errorMessage.textContent =
+      "Could not load questions. Open this page from the hosted site and try again.";
+    errorMessage.hidden = false;
+    console.error("Failed to load questions:", error);
+  }
+}
+
+init();
