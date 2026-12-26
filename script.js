@@ -104,10 +104,7 @@ function drawCategory(category, index) {
 
 function rotate() {
   if (!categories.length) return;
-  const category = categories[getIndex()];
-  ctx.canvas.style.transform = `rotate(${ang - Math.PI / 2}rad)`;
-  spinEl.textContent = angVel ? category.label : "SPIN";
-  spinEl.style.setProperty("--spin-color", category.color);
+  ctx.canvas.style.transform = `translateZ(0) rotate(${ang - Math.PI / 2}rad)`;
 }
 
 function frame() {
